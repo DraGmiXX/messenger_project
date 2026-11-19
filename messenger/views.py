@@ -6,19 +6,19 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 # Create your views here.
 
-class CustomLoginView(LoginView):
-    template_name = "tasks/login.html"
-    redirect_authenticated_user = True
 
+class CustomLoginView(LoginView):
+    template_name = "messenger/login.html"
+    redirect_authenticated_user = False
 
 class CustomLogoutView(LogoutView):
-    next_page = "tasks:login"
+    next_page = "messenger:login"
 
 class RegisterView(CreateView):
-    template_name = "tasks/register.html"
+    template_name = "messenger/register.html"
     form_class = UserCreationForm
 
     def form_valid(self, form):
         user = form.save()
         login(self.request, user)
-        return redirect(reverse_lazy("tasks:login"))
+        return redirect(reverse_lazy("messenger:login"))

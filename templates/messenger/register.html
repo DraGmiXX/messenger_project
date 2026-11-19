@@ -1,0 +1,22 @@
+{% extends "messenger/auth_base.html" %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+    <h4 class="mb-3 text-center">Вход</h4>
+
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="d-grid mt-3">
+            <button type="submit" class="btn btn-primary">Войти</button>
+        </div>
+    </form>
+
+    <hr class="my-3">
+
+    <div class="text-center small text-muted">
+        Уже есть аккаунт? <a href="{% url 'login' %}" class="text-decoration-none">Вход</a>
+    </div>
+{% endblock %}

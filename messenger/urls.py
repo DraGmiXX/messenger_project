@@ -1,10 +1,11 @@
 from django.urls import path
-from .views import *
+from django.contrib import admin
+from messenger.views import *
+from django.urls import include
 
 app_name = 'messenger'
 
 urlpatterns = [
-    path("login/", CustomLoginView.as_view(), name="login"),
-    path("logout/", CustomLogoutView.as_view(), name="logout"),
-    path("register/", RegisterView.as_view(), name="register"),
+    path("admin/", admin.site.urls),
+    path("", include("messenger.urls")),
 ]
