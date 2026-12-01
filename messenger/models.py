@@ -18,7 +18,7 @@ class Chat(models.Model):
     participants = models.ManyToManyField(User, related_name='chats')
     updated_at = models.DateTimeField(auto_now=True)
 
-    def str(self):
+    def __str__(self):
         usernames = ", ".join([user.username for user in self.participants.all()])
         return f"Chat ({usernames})"
 
@@ -29,5 +29,5 @@ class Message(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     is_read = models.BooleanField(default=False)
 
-    def str(self):
+    def __str__(self):
         return f"{self.sender.username}: {self.text[:20]}"

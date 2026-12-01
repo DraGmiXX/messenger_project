@@ -1,0 +1,34 @@
+{% extends "messenger/base.html" %}
+
+{% block title %}Чат с {{ partner.username }}{% endblock %}
+
+{% block chat_content %}
+<div class="p-3 bg-white border-bottom">
+    <h6 class="mb-0">{{ partner.username }}</h6>
+</div>
+
+<div class="flex-grow-1 overflow-y-auto p-3" id="msg-box">
+    {% for message in chat_messages %}
+    <div class="d-flex mb-2 {% if message.sender == user %}justify-content-end{% endif %}">
+        <div class="px-3 py-2 rounded {% if message.sender == user %}bg-primary text-white{% else %}bg-white border{% endif %}"
+             style="max-width: 75%;">
+            {{ message.text|linebreaksbr }}
+            <div class="small text-end opacity-75">{{ message.created_at|date:"H:i" }}</div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted text-center">Сообщений пока нет</p>
+    {% endfor %}
+</div>
+
+<form method="post" class="p-2 bg-white border-top d-flex gap-2">
+    {% csrf_token %}
+    <input type="text" name="text" class="form-control" maxlength="500" autocomplete="off" required autofocus>
+    <button class="btn btn-primary">Отправить</button>
+</form>
+
+<script>
+    const box = document.getElementById("msg-box");
+    box.scrollTop = box.scrollHeight;
+</script>
+{% endblock %}

@@ -1,11 +1,13 @@
 from django.urls import path
-from django.contrib import admin
-from messenger.views import *
-from django.urls import include
+from . import views
 
-app_name = 'messenger'
+app_name = "messenger"
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
-    path("", include("messenger.urls")),
+    path("", views.ChatListView.as_view(), name="chat_list"),
+    path("chat/new/", views.NewChatView.as_view(), name="new_chat"),
+    path("chat/<int:chat_id>/", views.ChatView.as_view(), name="chat_view"),
+    path("login/", views.CustomLoginView.as_view(), name="login"),
+    path("logout/", views.CustomLogoutView.as_view(), name="logout"),
+    path("register/", views.RegisterView.as_view(), name="register"),
 ]
