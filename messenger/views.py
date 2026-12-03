@@ -8,6 +8,8 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic import CreateView, DetailView, TemplateView
+from .forms import RegisterForm
+from django.views.generic import UpdateView
 
 from .models import Chat, Message, Profile
 
@@ -16,19 +18,22 @@ class CustomLoginView(LoginView):
     template_name = "messenger/login.html"
     redirect_authenticated_user = False
 
+
 class CustomLogoutView(LogoutView):
     next_page = "messenger:login"
 
+
 class RegisterView(CreateView):
     template_name = "messenger/register.html"
-    form_class = UserCreationForm
+    form_class = RegisterForm
     success_url = reverse_lazy("messenger:chat_list")
 
     def form_valid(self, form):
         user = form.save()
-        Profile.objects.create(user=user, nickname=user.username[:10])
+        Profile.objects.create(user=user, nickname=form.cleaned_data["nickname"])
         login(self.request, user)
         return redirect(self.success_url)
+
 
 class ChatsContextMixin(LoginRequiredMixin):
 
@@ -45,8 +50,19 @@ class ChatsContextMixin(LoginRequiredMixin):
         context["chats"] = self.get_user_chats()
         return context
 
+
+class ProfileView(LoginRequiredMixin, UpdateView):
+    model = Profile
+    fields = ["nickname", "avatar", "description"]
+    template_name = "messenger/profile.html"
+    success_url = reverse_lazy("messenger:profile")
+
+    def get_object(self, queryset=None):
+        return self.request.user.profile
+
 class ChatListView(ChatsContextMixin, TemplateView):
     template_name = "messenger/chat_list.html"
+
 
 class ChatView(ChatsContextMixin, DetailView):
     template_name = "messenger/chat.html"
